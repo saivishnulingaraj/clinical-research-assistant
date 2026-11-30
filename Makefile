@@ -5,7 +5,7 @@
 PYTHON ?= python
 PACKAGE := src/cra
 
-.PHONY: help install lint fmt test eval ingest serve docker-build clean
+.PHONY: help install lint fmt test eval ingest serve ui docker-build clean
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -36,6 +36,9 @@ eval-bedrock: ## Run evals against real Bedrock (requires AWS creds)
 
 serve: ## Run the API locally
 	uvicorn cra.api.app:app --host 0.0.0.0 --port 8000 --reload
+
+ui: ## Run the Streamlit chat UI (API must be running first)
+	streamlit run ui/app.py
 
 docker-build: ## Build the Docker image
 	docker build -t clinical-research-assistant:latest .

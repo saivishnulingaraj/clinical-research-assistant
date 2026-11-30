@@ -109,6 +109,22 @@ make serve            # uvicorn on http://localhost:8000
 # or: uvicorn cra.api.app:app --reload
 ```
 
+### Run the chat UI
+
+In a **second terminal** (API must be running first):
+
+```bash
+pip install streamlit httpx   # one-time
+make ui                       # or: streamlit run ui/app.py
+```
+
+Open **http://localhost:8501** — you'll see a chat interface with:
+- Citation badges on every answer (`[doc:section]`)
+- "Insufficient evidence" banner for unanswerable questions
+- Agent trace (research → summarize → respond) expandable per message
+- Per-answer latency, cost, confidence, and token stats
+- One-click example questions in the sidebar
+
 ```bash
 # Ask a question
 curl -s localhost:8000/ask -H 'content-type: application/json' \
